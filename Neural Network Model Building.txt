@@ -1,0 +1,134 @@
+1. Import Deep Learning Libraries
+from tensorflow.keras.models import Sequential
+
+from tensorflow.keras.layers import (
+    Conv2D,
+    MaxPooling2D,
+    Flatten,
+    Dense,
+    Dropout
+)
+
+
+2. CNN Architecture
+Model Components Required by Assignment
+Requirement	CNN Equivalent
+Input Layer	Input image shape
+Hidden Layer	Convolution + Dense layers
+Activation Function	ReLU
+Output Layer	Softmax
+Loss Function	categorical_crossentropy
+Optimizer	Adam
+3. Build CNN Model
+model = Sequential()
+
+# Input Layer + First Convolution Layer
+model.add(
+    Conv2D(
+        32,
+        (3,3),
+        activation='relu',
+        input_shape=(128,128,3)
+    )
+)
+
+# Pooling Layer
+model.add(MaxPooling2D(pool_size=(2,2)))
+
+# Second Convolution Layer
+model.add(
+    Conv2D(
+        64,
+        (3,3),
+        activation='relu'
+    )
+)
+
+# Second Pooling Layer
+model.add(MaxPooling2D(pool_size=(2,2)))
+
+# Flatten Layer
+model.add(Flatten())
+
+# Hidden Dense Layer
+model.add(Dense(128, activation='relu'))
+
+# Dropout Layer
+model.add(Dropout(0.5))
+
+# Output Layer
+model.add(Dense(4, activation='softmax'))
+
+
+4. Model Summary
+model.summary()
+
+This displays:
+
+Number of layers
+Output shapes
+Trainable parameters
+
+
+
+5. Compile the Model
+model.compile(
+    optimizer='adam',
+    loss='categorical_crossentropy',
+    metrics=['accuracy']
+)
+
+
+
+6. Why These Choices?
+Activation Function — ReLU
+
+The hidden layers use:
+
+activation='relu'
+Why ReLU?
+
+ReLU helps:
+
+introduce non-linearity
+improve learning speed
+reduce vanishing gradient problem
+
+
+
+7. Output Layer
+Dense(4, activation='softmax')
+Why Softmax?
+
+Because:
+
+there are 4 classes
+output should represent probabilities
+
+Example output:
+
+[0.01, 0.90, 0.05, 0.04]
+
+
+
+8. Loss Function
+loss='categorical_crossentropy'
+Why?
+
+Used for:
+
+multi-class classification problems
+
+
+
+9. Optimizer
+optimizer='adam'
+Why Adam?
+
+Adam:
+
+adapts learning rates automatically
+converges faster
+works well for CNNs
+
+
